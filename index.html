@@ -64,7 +64,7 @@ Show up. It&#x27;s on.
 capovam.com · (941) 922-4520
 
 #capoeira #sarasota #lakewoodranch #roda</p></div><div class="ch ch-tt"><div class="chl">TikTok</div><p class="cap">Show up. It&#x27;s on. 🥁 capovam.com #capoeira</p></div><div class="mus">Sources: Throwback: No. Nov 2024 pro photos. · photo IMG_8044.JPG (adult batizado, Nov 16 2024) · photo IMG_7288.JPG (adult batizado, Nov 16 2024) · photo IMG_7224.JPG (adult batizado, Nov 16 2024) · photo IMG_7304.JPG (adult batizado, Nov 16 2024) · photo IMG_8054.JPG (adult batizado, Nov 16 2024)</div></details><input class="who" type="text" placeholder="Your name (optional)"><textarea placeholder="Optional tweak note…"></textarea><div class="btns"><button class="ok" onclick="decide(this,'approve')">✅ Approve</button><button class="no" onclick="decide(this,'skip')">❌ Skip</button></div><div class="copymsg"></div><textarea class="copybox" readonly></textarea><div class="dec"></div></div></div></div>
-<div class="allwrap"><div class="btns"><button class="ok" onclick="approveAll()">✅ Approve All</button></div><div class="copymsg" id="allmsg"></div><textarea class="copybox" id="allbox" readonly></textarea></div><details><summary>Decided (<span id="n">0</span>)</summary><div id="decided"></div></details>
+<div class="allwrap"><div class="copymsg" id="topmsg"></div><textarea class="copybox" id="topbox" readonly></textarea><div class="btns"><button class="ok" onclick="approveAll()">✅ Approve All</button></div><div class="copymsg" id="allmsg"></div><textarea class="copybox" id="allbox" readonly></textarea></div><details><summary>Decided (<span id="n">0</span>)</summary><div id="decided"></div></details>
 <script>
 const K="capovam-decisions";
 const st=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}");}catch(e){return {};}};
@@ -83,19 +83,19 @@ async function copyTo(t,msgEl,boxEl){
   let ok=false;
   try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true;} }catch(e){ok=false;}
   if(!ok) ok=legacyCopy(t);
-  msgEl.style.display="block";
+  msgEl.style.display="block";try{msgEl.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
   if(ok){msgEl.textContent=OK;boxEl.style.display="none";}
   else{msgEl.textContent=FAIL;boxEl.style.display="block";boxEl.value=t;boxEl.focus();boxEl.select();}
 }
 function decide(b,a){const c=b.closest(".card"),id=c.dataset.id,note=c.querySelector("textarea:not(.copybox)").value.trim(),who=whoOf(c);
   const s=st();s[id]={a,note,who};save(s);
   const t=oneText(id,s[id]);
-  const msg=c.querySelector(".copymsg"),box=c.querySelector(".copybox");
+  const msg=document.getElementById("topmsg"),box=document.getElementById("topbox");
   copyTo(t,msg,box).then(()=>place());}
 function approveAll(){const s=st();const whoEl=document.querySelector(".who");const who=whoEl?whoEl.value.trim():"";
   document.querySelectorAll(".card").forEach(c=>{const id=c.dataset.id;if(!s[id]||s[id].a!="approve"){const note=c.querySelector("textarea:not(.copybox)").value.trim();s[id]={a:"approve",note:note,who:whoOf(c)||who};}});
   save(s);
-  copyTo(allText(),document.getElementById("allmsg"),document.getElementById("allbox")).then(()=>place());}
+  copyTo(allText(),document.getElementById("topmsg"),document.getElementById("topbox")).then(()=>place());}
 try{place();}catch(e){}
 const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!v.closest("#decided"))v.play().catch(()=>{});}else v.pause();}),{rootMargin:"200px"});
 document.querySelectorAll("video[data-src]").forEach(v=>io.observe(v));

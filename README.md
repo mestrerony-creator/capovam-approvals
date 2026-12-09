@@ -1,3 +1,3 @@
-# Capovam adult approvals (review copy)
+# Capovam adult approvals
 
-View-only review copy of the six adult Capovam drafts. Approvals are Rony's only.
+Anyone with the link can approve or skip the six adult Capovam drafts. Decisions are emailed to Rony. Approving does not publish or schedule anything.
